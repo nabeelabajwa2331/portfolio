@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabeela Iqbal — receipts</title>
+<meta name="description" content="Nabeela Iqbal, MERN stack developer in Lahore. Every project here comes with proof you can check.">
+<meta property="og:title" content="Nabeela Iqbal — receipts">
+<meta property="og:description" content="MERN stack developer. Don't take my word for it — here are the receipts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --desk: #d9d2c5;
+    --desk-ink: #5b5346;
+    --paper: #fbfaf6;
+    --ink: #22201c;
+    --ink-soft: #6d685f;
+    --rule: #b9b3a8;
+    --stamp: #b3261e;
+    --ok: #1f6f43;
+    --warn: #9a6700;
+    --slot: #2b2a27;
+    --pen: #1d4ed8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --desk: #1c1b19; --desk-ink: #a39d92; --slot: #000; --pen: #93b4ff; }
+  }
+  :root[data-theme="dark"] { --desk: #1c1b19; --desk-ink: #a39d92; --slot: #000; --pen: #93b4ff; }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--desk);
+    color: var(--ink);
+    font: 14px/1.55 "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    min-height: 100vh;
+    padding: 0 16px 80px;
+  }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-style: wavy; }
+  :focus-visible { outline: 2px dashed var(--pen); outline-offset: 3px; }
+
+  .desk-note {
+    max-width: 460px; margin: 0 auto; padding: 22px 4px 14px;
+    color: var(--desk-ink); font-size: 12px; display: flex; justify-content: space-between; gap: 12px;
+  }
+  .desk-note button {
+    font: inherit; color: inherit; background: none; border: 1px solid currentColor; border-radius: 3px;
+    padding: 1px 8px; cursor: pointer;
+  }
+
+  /* the printer */
+  .printer { max-width: 480px; margin: 0 auto; position: relative; }
+  .slot {
+    height: 14px; background: var(--slot); border-radius: 7px; position: relative; z-index: 2;
+    box-shadow: 0 2px 0 rgba(255,255,255,.08) inset, 0 6px 10px -4px rgba(0,0,0,.5);
+  }
+  .feed { overflow: hidden; margin: -7px 10px 0; padding-bottom: 30px; }
+
+  .receipt {
+    position: relative;
+    background-color: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    padding: 34px 26px 30px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 18px 30px -18px rgba(0,0,0,.45);
+    transform-origin: top center;
+    animation: print 2.4s cubic-bezier(.3,.7,.2,1) both;
+  }
+  .receipt::after { /* torn bottom edge */
+    content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px;
+    background:
+      linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0 / 12px 10px repeat-x,
+      linear-gradient(225deg, var(--paper) 50%, transparent 50%) 0 0 / 12px 10px repeat-x;
+  }
+  @keyframes print { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .receipt { animation: none; } }
+
+  .c { text-align: center; }
+  .shop { font-size: 22px; font-weight: 700; letter-spacing: .14em; margin: 0; line-height: 1.2; }
+  .sub { margin: 4px 0 0; letter-spacing: .08em; font-size: 12px; text-transform: uppercase; }
+  .tiny { font-size: 12px; color: var(--ink-soft); }
+  .dash { border: 0; border-top: 1.5px dashed var(--rule); margin: 16px 0; }
+  .dbl { border: 0; border-top: 3px double var(--ink); margin: 18px 0; }
+
+  .meta { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; font-size: 12px; }
+  .meta dt { color: var(--ink-soft); }
+  .meta dd { margin: 0; text-align: right; }
+
+  .lede { margin: 0; }
+  .lede strong { font-weight: 700; }
+  .hand {
+    font-family: "Caveat", "Segoe Print", cursive; color: var(--pen); font-size: 21px; line-height: 1.1;
+    display: inline-block; transform: rotate(-2.5deg);
+  }
+
+  h2 { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 10px; font-weight: 700; }
+
+  /* line items: name ........ value */
+  .row { display: flex; align-items: baseline; gap: 6px; }
+  .row .k { flex: 0 1 auto; }
+  .row .lead { flex: 1 1 auto; border-bottom: 1.5px dotted var(--rule); transform: translateY(-4px); min-width: 12px; }
+  .row .v { flex: 0 1 auto; min-width: 0; text-align: right; overflow-wrap: anywhere; }
+
+  .item { margin: 0 0 22px; }
+  .item:last-child { margin-bottom: 0; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .item-name { font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; }
+  .item-qty { font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+  .item p { margin: 4px 0 8px; }
+  .item ul { list-style: none; padding: 0; margin: 0 0 8px; font-size: 13px; }
+  .item li::before { content: "+ "; color: var(--ink-soft); }
+  .stack { font-size: 12px; color: var(--ink-soft); margin: 0 0 8px; }
+
+  .proof { font-size: 12.5px; }
+  .proof a { word-break: break-all; }
+  .check {
+    font: inherit; font-size: 12px; margin-top: 6px; cursor: pointer;
+    background: var(--ink); color: var(--paper); border: 0; padding: 3px 10px; border-radius: 2px;
+  }
+  .check[disabled] { opacity: .55; cursor: default; }
+  .out { font-size: 12px; margin: 6px 0 0; padding-left: 10px; border-left: 2px solid var(--rule); white-space: pre-wrap; }
+  .out:empty { display: none; }
+  .ok { color: var(--ok); }
+  .warn { color: var(--warn); }
+
+  .stamp {
+    position: absolute; left: 46%; top: -14px;
+    border: 3px double var(--stamp); color: var(--stamp); padding: 6px 10px 5px;
+    font-weight: 700; letter-spacing: .12em; font-size: 15px; line-height: 1.1; text-align: center;
+    transform: rotate(-11deg); opacity: .82; mix-blend-mode: multiply; pointer-events: none;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+  .stamp small { display: block; font-size: 9px; letter-spacing: .2em; font-weight: 500; }
+
+  .totals { position: relative; }
+  .totals .row { font-size: 13px; }
+  .totals .grand { font-size: 16px; font-weight: 700; }
+
+  .barcode { display: block; margin: 18px auto 4px; width: 100%; max-width: 300px; height: 56px; }
+  .thanks { letter-spacing: .1em; text-transform: uppercase; font-size: 13px; margin: 14px 0 2px; }
+
+  .contact .row { font-size: 13px; }
+  .contact a { word-break: break-all; }
+
+  @media (max-width: 420px) {
+    .receipt { padding: 28px 16px 26px; }
+    .shop { font-size: 18px; }
+    .stamp { left: 50%; font-size: 12px; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .desk-note, .slot, .check { display: none; }
+    .feed { margin: 0; overflow: visible; }
+    .receipt { box-shadow: none; animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="desk-note">
+  <span>printed fresh on every visit</span>
+  <button type="button" id="theme" aria-label="Toggle light or dark desk">desk light</button>
+</div>
+
+<main class="printer">
+  <div class="slot" aria-hidden="true"></div>
+  <div class="feed">
+    <article class="receipt" aria-label="Portfolio of Nabeela Iqbal, written as a receipt">
+
+      <header class="c">
+        <p class="shop">NABEELA IQBAL</p>
+        <p class="sub">MERN stack developer</p>
+        <p class="tiny" style="margin:2px 0 0">Lahore, Pakistan · remote-friendly</p>
+      </header>
+
+      <hr class="dash">
+
+      <dl class="meta">
+        <dt>DATE</dt><dd id="date">—</dd>
+        <dt>RECEIPT NO.</dt><dd id="no">—</dd>
+        <dt>CASHIER</dt><dd>N. Iqbal</dd>
+        <dt>STATUS</dt><dd>open to work &amp; fellowships</dd>
+      </dl>
+
+      <hr class="dash">
+
+      <p class="lede">I build full products, database to interface, with <strong>MongoDB, Express, React and Node</strong>. I also built a tool that catches AI agents lying about passing tests, so I'm not going to ask you to take my word for anything.</p>
+      <p style="margin:10px 0 0"><span class="hand">every line below has proof →</span></p>
+
+      <hr class="dbl">
+
+      <section aria-labelledby="h-items">
+        <h2 id="h-items">Items</h2>
+
+        <div class="item" data-proof="https://www.npmjs.com/package/@agentreceipts/recy|https://github.com/nabeelabajwa2331/agent-receipts|https://nabeelabajwa2331.github.io/agent-receipts/">
+          <div class="item-head"><span class="item-name">Recy</span><span class="item-qty">open source · npm</span></div>
+          <p>An npm package that checks what AI coding agents claim. When an agent says "all tests pass", Recy runs the real tests and sends the agent back if it lied.</p>
+          <ul>
+            <li>reads the agent's message and finds real claims, not "should pass"</li>
+            <li>runs the project's own test, build, lint, typecheck</li>
+            <li>remembers your corrections, flags repeats</li>
+            <li>zero dependencies, no network calls</li>
+            <li>86 automated tests + an accuracy eval set</li>
+            <li>1,800+ downloads in its first week</li>
+          </ul>
+          <p class="stack">Node.js · Claude Code hooks · git · node:test</p>
+          <div class="proof">
+            <div class="row"><span class="k">npm</span><span class="lead"></span><span class="v"><a href="https://www.npmjs.com/package/@agentreceipts/recy">@agentreceipts/recy</a></span></div>
+            <div class="row"><span class="k">source</span><span class="lead"></span><span class="v"><a href="https://github.com/nabeelabajwa2331/agent-receipts">github</a></span></div>
+            <div class="row"><span class="k">site</span><span class="lead"></span><span class="v"><a href="https://nabeelabajwa2331.github.io/agent-receipts/">live</a></span></div>
+          </div>
+          <button class="check" type="button">check these links</button>
+          <pre class="out" aria-live="polite"></pre>
+        </div>
+
+        <hr class="dash">
+
+        <div class="item" data-proof="https://vox-desk-two.vercel.app|https://github.com/nabeelabajwa2331/VoxDesk">
+          <div class="item-head"><span class="item-name">VoxDesk</span><span class="item-qty">product · live</span></div>
+          <p>A booking platform for service businesses where an AI voice receptionist answers the phone and books appointments. Many businesses on one system, each with its own data.</p>
+          <ul>
+            <li>separate dashboards for owners, reception and staff</li>
+            <li>React + TypeScript front end</li>
+            <li>PostgreSQL backend</li>
+            <li>team invitations</li>
+            <li>Stripe payments</li>
+          </ul>
+          <p class="stack">React · TypeScript · Vite · Tailwind · PostgreSQL · Stripe</p>
+          <div class="proof">
+            <div class="row"><span class="k">live</span><span class="lead"></span><span class="v"><a href="https://vox-desk-two.vercel.app">vox-desk-two.vercel.app</a></span></div>
+            <div class="row"><span class="k">source</span><span class="lead"></span><span class="v"><a href="https://github.com/nabeelabajwa2331/VoxDesk">github</a></span></div>
+          </div>
+          <button class="check" type="button">check these links</button>
+          <pre class="out" aria-live="polite"></pre>
+        </div>
+
+        <hr class="dash">
+
+        <div class="item" data-proof="https://github.com/nabeelabajwa2331/Trello_AI">
+          <div class="item-head"><span class="item-name">Crewboard</span><span class="item-qty">full stack · realtime</span></div>
+          <p>A Trello-style board for student and small-team projects. When a teammate moves a card, everyone sees it move.</p>
+          <ul>
+            <li>boards, lists, cards: assignees, due dates, labels</li>
+            <li>comments with @mentions + notifications</li>
+            <li>live updates and "who's here" over Socket.IO</li>
+            <li>roles: owner, admin, member, viewer</li>
+            <li>Google sign-in, admin panel with signup chart</li>
+            <li>29 API tests on a separate test database</li>
+          </ul>
+          <p class="stack">React · Tailwind · Express · Prisma · PostgreSQL · Socket.IO</p>
+          <div class="proof">
+            <div class="row"><span class="k">source</span><span class="lead"></span><span class="v"><a href="https://github.com/nabeelabajwa2331/Trello_AI">github</a></span></div>
+          </div>
+          <button class="check" type="button">check this link</button>
+          <pre class="out" aria-live="polite"></pre>
+        </div>
+
+        <hr class="dash">
+
+        <div class="item" data-proof="https://github.com/nabeelabajwa2331/AI_Customer_Support_System">
+          <div class="item-head"><span class="item-name">AI customer support</span><span class="item-qty">AI · web + Telegram</span></div>
+          <p>A support assistant for an online store that answers on the website and on Telegram, from the store's policies and the customer's own orders, and hands over to a human when it should.</p>
+          <ul>
+            <li>looks up only the signed-in customer's orders + refunds, read-only</li>
+            <li>opens a ticket for payment disputes, security or legal questions</li>
+            <li>knowledge base with versions; shows conflicts instead of guessing</li>
+            <li>Telegram linking with a one-time code, /human to reach staff</li>
+            <li>status page for known incidents feeds into answers</li>
+          </ul>
+          <p class="stack">TypeScript · Prisma · PostgreSQL + pgvector · Vitest</p>
+          <div class="proof">
+            <div class="row"><span class="k">source</span><span class="lead"></span><span class="v"><a href="https://github.com/nabeelabajwa2331/AI_Customer_Support_System">github</a></span></div>
+          </div>
+          <button class="check" type="button">check this link</button>
+          <pre class="out" aria-live="polite"></pre>
+        </div>
+
+        <hr class="dash">
+
+        <div class="item" data-proof="https://real-estate-listing-portal-hazel.vercel.app|https://github.com/nabeelabajwa2331/Real-estate-Listing-portal">
+          <div class="item-head"><span class="item-name">Real estate portal</span><span class="item-qty">MERN · live</span></div>
+          <p>Property listings with map search and real-time chat between buyers and agents.</p>
+          <ul>
+            <li>map search that re-runs as you pan, clustered pins</li>
+            <li>agents post listings, admins approve them</li>
+            <li>live chat + inquiries over Socket.IO</li>
+            <li>email verification, password reset, rate limits</li>
+            <li>Docker build + CI on every push</li>
+          </ul>
+          <p class="stack">React · Express 5 · MongoDB · Socket.IO · Leaflet · Cloudinary · Docker</p>
+          <div class="proof">
+            <div class="row"><span class="k">live</span><span class="lead"></span><span class="v"><a href="https://real-estate-listing-portal-hazel.vercel.app">real-estate-listing-portal</a></span></div>
+            <div class="row"><span class="k">source</span><span class="lead"></span><span class="v"><a href="https://github.com/nabeelabajwa2331/Real-estate-Listing-portal">github</a></span></div>
+          </div>
+          <p class="tiny" style="margin:6px 0 0">the API sleeps on a free server, so the first load can take ~40s</p>
+          <button class="check" type="button">check these links</button>
+          <pre class="out" aria-live="polite"></pre>
+        </div>
+
+        <hr class="dash">
+
+        <div class="item" data-proof="https://github.com/nabeelabajwa2331/Vehicle-management-system">
+          <div class="item-head"><span class="item-name">Vehicle Ledger</span><span class="item-qty">MERN</span></div>
+          <p>Back office for a car dealership: purchases, sales, stock and profit in one place.</p>
+          <ul>
+            <li>profit worked out on every sale</li>
+            <li>soft delete + restore, so nothing is lost by mistake</li>
+            <li>JWT login, bcrypt passwords</li>
+          </ul>
+          <p class="stack">MongoDB · Express · React · Node</p>
+          <div class="proof">
+            <div class="row"><span class="k">source</span><span class="lead"></span><span class="v"><a href="https://github.com/nabeelabajwa2331/Vehicle-management-system">github</a></span></div>
+          </div>
+          <button class="check" type="button">check this link</button>
+          <pre class="out" aria-live="polite"></pre>
+        </div>
+      </section>
+
+      <hr class="dbl">
+
+      <section aria-labelledby="h-work">
+        <h2 id="h-work">Previous orders</h2>
+        <div class="row"><span class="k"><strong>Active Birds Solutions</strong></span><span class="lead"></span><span class="v">Aug 2026 – now</span></div>
+        <p class="tiny" style="margin:2px 0 12px">MERN Stack Developer, full-time. Full-stack apps, REST APIs between React and back-end services.</p>
+        <div class="row"><span class="k"><strong>ERSTECH</strong></span><span class="lead"></span><span class="v">internship</span></div>
+        <p class="tiny" style="margin:2px 0 12px">Built a fully responsive e-commerce site from scratch with senior developers.</p>
+        <div class="row"><span class="k"><strong>BS Information Technology</strong></span><span class="lead"></span><span class="v">2026 · A</span></div>
+      </section>
+
+      <hr class="dash">
+
+      <section aria-labelledby="h-stack">
+        <h2 id="h-stack">Ingredients</h2>
+        <p style="margin:0">MongoDB, Express.js, React.js, Node.js, TypeScript, PostgreSQL, Prisma, pgvector, REST APIs, Socket.IO, Tailwind, Stripe, Docker, GitHub Actions, Vitest, node:test, git</p>
+      </section>
+
+      <hr class="dbl">
+
+      <section class="totals" aria-label="Totals">
+        <div class="stamp" aria-hidden="true">VERIFIED<small>NOT JUST CLAIMED</small></div>
+        <div class="row"><span class="k">PROJECTS SHIPPED</span><span class="lead"></span><span class="v">6</span></div>
+        <div class="row"><span class="k">LIVE DEMOS</span><span class="lead"></span><span class="v">3</span></div>
+        <div class="row"><span class="k">TESTS IN RECY</span><span class="lead"></span><span class="v">86 / 86 pass</span></div>
+        <div class="row grand"><span class="k">CLAIMS WITHOUT PROOF</span><span class="lead"></span><span class="v">0</span></div>
+      </section>
+
+      <hr class="dash">
+
+      <section class="contact" aria-labelledby="h-contact">
+        <h2 id="h-contact">Questions about your order</h2>
+        <div class="row"><span class="k">email</span><span class="lead"></span><span class="v"><a href="mailto:Nameerah23@gmail.com">Nameerah23@gmail.com</a></span></div>
+        <div class="row"><span class="k">linkedin</span><span class="lead"></span><span class="v"><a href="https://www.linkedin.com/in/nabeela-iqbal-4b9963271">nabeela-iqbal</a></span></div>
+        <div class="row"><span class="k">github</span><span class="lead"></span><span class="v"><a href="https://github.com/nabeelabajwa2331">nabeelabajwa2331</a></span></div>
+      </section>
+
+      <footer class="c">
+        <a href="https://github.com/nabeelabajwa2331" aria-label="GitHub profile"><svg class="barcode" id="barcode" viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"></svg></a>
+        <p class="tiny" style="margin:0;letter-spacing:.3em">NABEELA·IQBAL</p>
+        <p class="thanks">Thank you for visiting</p>
+        <p class="tiny" style="margin:0">no refunds on good code · keep this receipt</p>
+      </footer>
+    </article>
+  </div>
+</main>
+
+<script>
+(function () {
+  // date + a receipt number that changes per visit, like a real till
+  var d = new Date();
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  document.getElementById('date').textContent =
+    d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  var visits = 0;
+  try { visits = Number(localStorage.getItem('receipt-no') || 0) + 1; localStorage.setItem('receipt-no', visits); } catch (e) { visits = 1; }
+  document.getElementById('no').textContent = '#' + String(1000 + visits).slice(-4);
+
+  // barcode drawn from the name, so it is the same every time
+  var svg = document.getElementById('barcode');
+  var s = 'NABEELA-IQBAL-MERN', x = 6, bars = '';
+  for (var i = 0; i < s.length && x < 294; i++) {
+    var c = s.charCodeAt(i);
+    for (var b = 0; b < 4 && x < 294; b++) {
+      var w = 1 + ((c >> b) & 3);
+      bars += '<rect x="' + x + '" y="0" width="' + w + '" height="56" fill="currentColor"/>';
+      x += w + 1 + ((c >> (b + 2)) & 1) * 2;
+    }
+  }
+  svg.innerHTML = bars;
+
+  // "check these links": really pings each link from your browser.
+  // no-cors means we can't read the page, but a response at all proves the address is up.
+  function ping(url, ms) {
+    var ctrl = 'AbortController' in window ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms);
+    var started = performance.now();
+    return fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctrl && ctrl.signal })
+      .then(function () { clearTimeout(t); return { ok: true, ms: Math.round(performance.now() - started) }; })
+      .catch(function (e) { clearTimeout(t); return { ok: false, slow: e && e.name === 'AbortError' }; });
+  }
+  document.querySelectorAll('.item').forEach(function (item) {
+    var btn = item.querySelector('.check'), out = item.querySelector('.out');
+    btn.addEventListener('click', function () {
+      var urls = item.dataset.proof.split('|');
+      btn.disabled = true; btn.textContent = 'checking…'; out.innerHTML = '';
+      Promise.all(urls.map(function (u) { return ping(u, 9000).then(function (r) { return [u, r]; }); }))
+        .then(function (rows) {
+          var good = rows.filter(function (r) { return r[1].ok; }).length;
+          var lines = rows.map(function (r) {
+            var host = r[0].replace(/^https?:\/\//, '').replace(/\/$/, '');
+            if (r[1].ok) return '<span class="ok">✓ reachable</span>  ' + host + '  (' + r[1].ms + ' ms)';
+            if (r[1].slow) return '<span class="warn">… still waking up</span>  ' + host + ' — open it and give it a moment';
+            return '<span class="warn">? couldn\'t reach</span>  ' + host + ' — may be blocked on your network';
+          });
+          out.innerHTML = 'checked from your browser: ' + good + '/' + rows.length + '\n' + lines.join('\n');
+          btn.textContent = 'check again'; btn.disabled = false;
+        });
+    });
+  });
+
+  // desk light switch
+  var root = document.documentElement, t = document.getElementById('theme');
+  function label() {
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    t.textContent = dark ? 'turn the lights on' : 'turn the lights off';
+  }
+  try { var saved = localStorage.getItem('desk'); if (saved) root.dataset.theme = saved; } catch (e) {}
+  label();
+  t.addEventListener('click', function () {
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('desk', root.dataset.theme); } catch (e) {}
+    label();
+  });
+})();
+</script>
+</body>
+</html>
