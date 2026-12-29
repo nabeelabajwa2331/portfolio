@@ -151,9 +151,33 @@
     .shop { font-size: 18px; }
     .stamp { left: 50%; font-size: 12px; }
   }
+  /* the paper rolls up from the top as you scroll */
+  .roll, .curl { position: fixed; top: 0; left: 0; pointer-events: none; opacity: 0; }
+  .roll { z-index: 20; --d: 24px; height: var(--d); }
+  .roll .tube {
+    position: absolute; inset: 0; border-radius: 4px / 50%;
+    background:
+      repeating-linear-gradient(to bottom, rgba(60,50,35,.07) 0 1px, transparent 1px 6px),
+      linear-gradient(to bottom, #9d9688 0%, #e4dfd4 16%, #fffefa 36%, #f4f1e9 58%, #cdc6b8 82%, #8c8578 100%);
+    box-shadow: 0 7px 12px -5px rgba(0,0,0,.5);
+  }
+  .roll .cap {
+    position: absolute; top: 0; height: 100%; width: calc(var(--d) * .34); border-radius: 50%;
+    background:
+      radial-gradient(ellipse closest-side, #4a443a 0 16%, transparent 18%),
+      repeating-radial-gradient(ellipse closest-side, #f1ede4 0 5%, #b3ac9e 5% 8%);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.18), 0 2px 4px rgba(0,0,0,.25);
+  }
+  .roll .cap.l { left: calc(var(--d) * -.17); }
+  .roll .cap.r { right: calc(var(--d) * -.17); }
+  .curl {
+    z-index: 19; height: 46px;
+    background: linear-gradient(to bottom, rgba(40,30,20,.32), rgba(40,30,20,.1) 30%, rgba(255,255,255,.18) 55%, transparent);
+  }
+
   @media print {
     body { background: #fff; padding: 0; }
-    .desk-note, .slot, .check { display: none; }
+    .desk-note, .slot, .check, .roll, .curl { display: none; }
     .feed { margin: 0; overflow: visible; }
     .receipt { box-shadow: none; animation: none; }
   }
@@ -435,6 +459,44 @@
     try { localStorage.setItem('desk', root.dataset.theme); } catch (e) {}
     label();
   });
+})();
+
+// roll the paper up from the top: the more you scroll, the fatter the roll
+(function () {
+  var paper = document.querySelector('.receipt');
+  var roll = document.createElement('div'), curl = document.createElement('div');
+  roll.className = 'roll'; curl.className = 'curl';
+  roll.setAttribute('aria-hidden', 'true'); curl.setAttribute('aria-hidden', 'true');
+  roll.innerHTML = '<div class="tube"></div><span class="cap l"></span><span class="cap r"></span>';
+  document.body.appendChild(curl); document.body.appendChild(roll);
+  var tube = roll.firstChild, queued = false;
+
+  function draw() {
+    queued = false;
+    var r = paper.getBoundingClientRect();
+    var wound = Math.max(0, -r.top);               // px of paper above the screen
+    var d = Math.min(68, 22 + wound * 0.018);       // roll diameter grows as it winds
+    var show = wound > 0 && r.bottom > d + 40;
+    var fade = Math.min(1, wound / 40);
+    var o = show ? fade : 0;
+
+    roll.style.setProperty('--d', d + 'px');
+    roll.style.left = (r.left - 6) + 'px';
+    roll.style.width = (r.width + 12) + 'px';
+    roll.style.opacity = o;
+    // stripes slide so the roll looks like it's turning
+    tube.style.backgroundPosition = '0 ' + (wound * 0.35 % 6) + 'px, 0 0';
+
+    curl.style.top = (d - 3) + 'px';
+    curl.style.left = r.left + 'px';
+    curl.style.width = r.width + 'px';
+    curl.style.opacity = o;
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  paper.addEventListener('animationend', queue);
+  draw();
 })();
 </script>
 </body>
